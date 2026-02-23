@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTMG5017 Valuation Exam Prep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header class="hero reveal">
+      <p class="eyebrow">HTMG5017 / Real Estate Valuation</p>
+      <h1>Valuation Revision System</h1>
+      <p class="sub">Learn, practice, diagnose mistakes, run timed mock exams, and memorize with spaced repetition. Progress is saved locally in your browser.</p>
+      <div class="hero-stats" id="heroStats"></div>
+    </header>
+
+    <nav class="tabs reveal" id="tabs">
+      <button class="tab active" data-tab="map">Course Map</button>
+      <button class="tab" data-tab="learn">Learn</button>
+      <button class="tab" data-tab="practice">Practice</button>
+      <button class="tab" data-tab="exam">Mock Exam</button>
+      <button class="tab" data-tab="mistakes">Mistake Book</button>
+      <button class="tab" data-tab="memory">Flashcards</button>
+    </nav>
+
+    <main>
+      <section class="panel tab-panel active reveal" id="tab-map">
+        <div class="panel-title-row">
+          <h2>Course Map</h2>
+          <p>Organized by exam priority</p>
+        </div>
+        <div class="topic-grid" id="topicGrid"></div>
+      </section>
+
+      <section class="panel tab-panel reveal" id="tab-learn">
+        <div class="panel-title-row">
+          <h2>Topic Learning</h2>
+          <p>Core logic, formulas, and common pitfalls</p>
+        </div>
+
+        <div class="control-row">
+          <label for="learnTopicSelect">Topic</label>
+          <select id="learnTopicSelect"></select>
+        </div>
+
+        <div id="learnTopicDetail" class="learn-detail"></div>
+
+        <div class="mini-tools">
+          <article class="tool-card">
+            <h3>Mini Calculator · Cap Value</h3>
+            <div class="field-grid">
+              <label>NOI <input id="calcNoi" type="number" value="1000000"></label>
+              <label>Cap Rate (%) <input id="calcCapRate" type="number" step="0.01" value="8"></label>
+            </div>
+            <button id="calcCapBtn">Calculate</button>
+            <p id="calcCapOut" class="tool-output"></p>
+          </article>
+
+          <article class="tool-card">
+            <h3>Mini Calculator · Gordon TV</h3>
+            <div class="field-grid">
+              <label>CF(n+1) <input id="calcTvCf" type="number" value="1500000"></label>
+              <label>r (%) <input id="calcTvR" type="number" step="0.01" value="10"></label>
+              <label>g (%) <input id="calcTvG" type="number" step="0.01" value="2.5"></label>
+            </div>
+            <button id="calcTvBtn">Calculate</button>
+            <p id="calcTvOut" class="tool-output"></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel tab-panel reveal" id="tab-practice">
+        <div class="panel-title-row">
+          <h2>Topic Practice</h2>
+          <p>Instant feedback + automatic mistake logging</p>
+        </div>
+
+        <div class="control-row practice-setup">
+          <label for="practiceTopicSelect">Topic</label>
+          <select id="practiceTopicSelect"></select>
+
+          <label for="practiceCountSelect">Question Count</label>
+          <select id="practiceCountSelect">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+          </select>
+
+          <button id="startPracticeBtn">Start Practice</button>
+        </div>
+
+        <div id="practiceBoard" class="qa-board hidden"></div>
+      </section>
+
+      <section class="panel tab-panel reveal" id="tab-exam">
+        <div class="panel-title-row">
+          <h2>Mock Exam</h2>
+          <p>Timed test + post-exam diagnostics</p>
+        </div>
+
+        <div class="control-row exam-setup" id="examSetup">
+          <label for="examCountSelect">Question Count</label>
+          <select id="examCountSelect">
+            <option value="20">20</option>
+            <option value="25" selected>25</option>
+            <option value="30">30</option>
+          </select>
+
+          <label for="examMinuteSelect">Duration (minutes)</label>
+          <select id="examMinuteSelect">
+            <option value="45">45</option>
+            <option value="60" selected>60</option>
+            <option value="90">90</option>
+          </select>
+
+          <button id="startExamBtn">Start Exam</button>
+        </div>
+
+        <div id="examBoard" class="qa-board hidden"></div>
+      </section>
+
+      <section class="panel tab-panel reveal" id="tab-mistakes">
+        <div class="panel-title-row">
+          <h2>Mistake Book</h2>
+          <p>Review high-frequency mistakes first</p>
+        </div>
+
+        <div class="control-row">
+          <button id="retryMistakesBtn">Retry Mistakes (10)</button>
+          <button id="clearMistakesBtn" class="danger">Clear Mistake Book</button>
+        </div>
+
+        <div id="mistakeList" class="mistake-list"></div>
+      </section>
+
+      <section class="panel tab-panel reveal" id="tab-memory">
+        <div class="panel-title-row">
+          <h2>Flashcards</h2>
+          <p>Leitner boxes + spaced repetition</p>
+        </div>
+
+        <div class="control-row">
+          <button id="startMemoryBtn">Start Today’s Review</button>
+          <span id="memoryDueCount"></span>
+        </div>
+
+        <div id="memoryBoard" class="memory-board hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
